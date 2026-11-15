@@ -2,8 +2,8 @@ package com.jdbcpractice;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Statement;
 
 public class JdbcExample {
 
@@ -13,8 +13,12 @@ public class JdbcExample {
 			
 			Connection con=DriverManager.getConnection("jdbc:mysql://localhost:3306/batch77", "root", "root");
 			
-			Statement st=con.createStatement();
-			ResultSet rs=st.executeQuery("Select * from student");
+			PreparedStatement ps=con.prepareStatement("Select * from student where YOP=?");
+			ps.setInt(1, 2026);
+			ResultSet rs=ps.executeQuery();
+			
+//			Statement st=con.createStatement();
+//			ResultSet rs=st.executeQuery("Select * from student");
 			
 			while(rs.next()) {
 				System.out.println(rs.getInt(1)+":"+rs.getString(2)+":"+rs.getInt(3)+":"+rs.getInt(4));

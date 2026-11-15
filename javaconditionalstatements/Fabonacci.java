@@ -21,6 +21,7 @@ public class Fabonacci {
 		System.out.println("Enter n: ");
 		int n=sc.nextInt();
 		fabonacci(n);
+		sc.close();
 	}
 
 }
