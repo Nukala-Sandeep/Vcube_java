@@ -53,12 +53,7 @@ public class TGHPre_Quali_Test {
 		}
 		return maxdif;
 	}
-
-	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
-//		System.out.println("Enter String: ");
-		String str = "acbaabaabca";
-		
+	static String longestSubstring(String str) {
 		String palindrome = "";
 		int strt = 0;
 		int end = str.length() - 1;
@@ -117,7 +112,16 @@ public class TGHPre_Quali_Test {
 			
 			strt++;
 		}
-		System.out.println(palindrome);
+		return palindrome;
+	}
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+//		System.out.println("Enter String: ");
+		String str = "AAbbcbba";
+		
+		String longpalinSubstring=longestSubstring(str);
+		System.out.println(longpalinSubstring);
 		
 		sc.close();
 
