@@ -31,6 +31,7 @@ public class ListVsArrayList {
 		int n=roll.size();
 		System.out.println(roll);
 		System.out.println(n);
+		
 	}
 
 }
